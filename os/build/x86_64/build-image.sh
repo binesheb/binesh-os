@@ -32,11 +32,12 @@ mount -t tmpfs tmpfs "$WORK/rootfs/run"
 
 cleanup() (
   set +e
-  umount -lf "$WORK/rootfs/run"
-  umount -lf "$WORK/rootfs/sys"
-  umount -lf "$WORK/rootfs/proc"
-  umount -lf "$WORK/rootfs/dev/pts"
-  umount -lf "$WORK/rootfs/dev"
+  for target in "$WORK/rootfs/run" "$WORK/rootfs/sys" "$WORK/rootfs/proc" "$WORK/rootfs/dev/pts" "$WORK/rootfs/dev"; do
+    if mountpoint -q "$target"; then
+      umount -lf "$target" || exit 1
+    fi
+  done
+  exit 0
 )
 trap cleanup EXIT
 
