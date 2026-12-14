@@ -81,3 +81,8 @@ Safe documentation changes may proceed. Production, credentials, personal data, 
 | Date | Result |
 |---|---|
 | 2026-12-14 | Standard roadmap created; project-specific state NOT ASSESSED pending evidence-based review |
+
+
+## Product status and scope
+
+The existing [ROADMAP.md](../ROADMAP.md) is a short navigation pointer to [IMPLEMENTATION_STATUS.md](../IMPLEMENTATION_STATUS.md), not a duplicate implementation/security register. Preserve the implementation status checklist as the feature-progress source and use this document for engineering governance and release evidence.
