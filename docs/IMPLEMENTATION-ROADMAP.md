@@ -86,3 +86,20 @@ Safe documentation changes may proceed. Production, credentials, personal data, 
 ## Product status and scope
 
 The existing [ROADMAP.md](../ROADMAP.md) is a short navigation pointer to [IMPLEMENTATION_STATUS.md](../IMPLEMENTATION_STATUS.md), not a duplicate implementation/security register. Preserve the implementation status checklist as the feature-progress source and use this document for engineering governance and release evidence.
+
+## Risk register and release exit criteria — 2026-12-17
+
+### Risk register
+| Risk | Severity | Status | Required evidence |
+|---|---|---|---|
+| Firmware update authenticity, rollback and anti-downgrade behavior | High | NOT ASSESSED | Signed firmware verification, version policy and failed-update recovery tests |
+| Device identity, enrollment and command authorization | High | NOT ASSESSED | Threat model and negative authorization tests |
+| Secret/key provisioning and storage on device | High | NOT ASSESSED | Key lifecycle design and hardware-backed or platform-appropriate protection evidence |
+| OTA/network availability and recovery | Medium | NOT ASSESSED | Interrupted update, reconnect and rollback tests |
+| Build provenance and dependency integrity | Medium | NOT ASSESSED | Reproducible build, dependency inventory, SBOM and provenance |
+
+### Lifecycle and measurable release gates
+Treat this as embedded/device software, not a web application by default. Apply NIST SSDF, CWE, SLSA/OpenSSF supply-chain practices and relevant Espressif/ESP-IDF and hardware-vendor guidance. OWASP ASVS is applicable only to any separately shipped web/API dashboard and must have its own documented verification level. Release gates include firmware build reproducibility, unit/hardware-in-loop tests where available, static analysis, dependency and license review, secret scan, SBOM, signed firmware where supported, secure boot/flash encryption assessment where supported by target hardware, OTA interruption/rollback tests and documented field recovery.
+
+### Ownership and residual risk
+Owners and target dates remain unassigned unless stated in the task register. These risks are NOT ASSESSED; this documentation update is not evidence of device testing or secure-boot verification.
