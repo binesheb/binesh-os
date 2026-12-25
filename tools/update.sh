@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 require_clean_tree() {
-  git diff --quiet && git diff --cached --quiet && git diff --quiet --ignore-submodules -- . ':!*.pyc' || {
+  [[ -z "$(git status --porcelain --untracked-files=all)" ]] || {
     echo "Local changes detected; refusing to overwrite them." >&2
     exit 2
   }
@@ -18,6 +18,11 @@ if [[ "$current_branch" != "main" ]]; then
 fi
 
 require_clean_tree
+origin="$(git remote get-url origin)"
+case "$origin" in
+  https://github.com/binesheb/binesh-os.git|https://github.com/binesheb/binesh-os|git@github.com:binesheb/binesh-os.git|ssh://git@github.com/binesheb/binesh-os.git) ;;
+  *) echo "Unexpected origin; refusing update." >&2; exit 2 ;;
+esac
 previous_head="$(git rev-parse HEAD)"
 
 git fetch --prune origin main
@@ -28,9 +33,10 @@ if [[ "$(git rev-parse HEAD)" == "$previous_head" ]]; then
   exit 0
 fi
 
-if ! tools/bootstrap.sh; then
+if ! bash tools/bootstrap.sh; then
   echo "Validation failed after update; rolling back to $(git rev-parse --short "$previous_head")." >&2
-  git reset --hard "$previous_head"
+  git reset --keep "$previous_head" || { echo "Rollback blocked by working-tree changes; preserve them and review manually." >&2; exit 1; }
+  echo "Source rolled back; dependency environment may need repair. Run tools/bootstrap.sh after review." >&2
   exit 1
 fi
 

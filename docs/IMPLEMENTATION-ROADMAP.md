@@ -103,3 +103,8 @@ Treat this as embedded/device software, not a web application by default. Apply 
 
 ### Ownership and residual risk
 Owners and target dates remain unassigned unless stated in the task register. These risks are NOT ASSESSED; this documentation update is not evidence of device testing or secure-boot verification.
+
+
+### Lifecycle script review — 2026-12-25
+
+BOS-UPD-001 (medium, FIXED—UNVERIFIED): update checks all untracked and tracked changes, verifies expected origin, invokes bootstrap explicitly and uses non-overwriting rollback (`git reset --keep`), reporting that dependency state is not rolled back. Acceptance: clean main fast-forward, dirty/untrusted rejection, synthetic bootstrap failure rollback without destroying user work. Portable test / host verification pending; runtime artifact rollback and firmware OTA gates remain OPEN. Reviewer: ChatGPT, 2026-12-25.
