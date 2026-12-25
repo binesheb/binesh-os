@@ -108,3 +108,5 @@ Owners and target dates remain unassigned unless stated in the task register. Th
 ### Lifecycle script review — 2026-12-25
 
 BOS-UPD-001 (medium, FIXED—UNVERIFIED): update checks all untracked and tracked changes, verifies expected origin, invokes bootstrap explicitly and uses non-overwriting rollback (`git reset --keep`), reporting that dependency state is not rolled back. Acceptance: clean main fast-forward, dirty/untrusted rejection, synthetic bootstrap failure rollback without destroying user work. Portable test / host verification pending; runtime artifact rollback and firmware OTA gates remain OPEN. Reviewer: ChatGPT, 2026-12-25.
+
+BOS-UPD-001 CI #97: Python jobs passed, ESP32 build failed because PlatformIO looked at root src rather than configured platforms/esp32/src. Corrected project-level `src_dir` (https://docs.platformio.org/en/latest/projectconf/sections/platformio/options/directory/src_dir.html), no firmware source changes or flash. Recheck exact CI before claiming build readiness.
