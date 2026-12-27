@@ -5,7 +5,12 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 require_clean_tree() {
-  [[ -z "$(git status --porcelain --untracked-files=all)" ]] || {
+  local status
+  if ! status="$(git status --porcelain --untracked-files=all)"; then
+    echo "Unable to verify local changes; refusing update." >&2
+    exit 2
+  fi
+  [[ -z "$status" ]] || {
     echo "Local changes detected; refusing to overwrite them." >&2
     exit 2
   }
