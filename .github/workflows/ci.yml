@@ -47,7 +47,10 @@ jobs:
       - name: Verify firmware artifact
         run: |
           test -s .pio/build/esp32/firmware.bin
-          sha256sum .pio/build/esp32/firmware.bin
+          # Match the release checksum format: filename relative to its directory.
+          cd .pio/build/esp32
+          sha256sum firmware.bin > firmware.bin.sha256
+          sha256sum -c firmware.bin.sha256
       - name: Upload firmware artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -68,7 +71,8 @@ jobs:
           name: binesh-os-esp32-firmware
           path: release
       - name: Generate checksum
-        run: sha256sum release/firmware.bin > release/firmware.bin.sha256
+        working-directory: release
+        run: sha256sum firmware.bin > firmware.bin.sha256
       - name: Verify release checksum
         working-directory: release
         run: sha256sum -c firmware.bin.sha256

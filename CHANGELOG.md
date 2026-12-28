@@ -10,6 +10,7 @@ All notable changes to B.I.N.E.S.H. OS are recorded here.
 - Initial core/service/platform directory model.
 
 ### Fixed
+- Generate firmware checksums relative to the artifact directory so verification works after download or relocation.
 - Normalize naive event timestamps as UTC before serialization to avoid host-local timezone drift.
 - Refuse manual updates unless the checkout is on `main`, preventing an accidental merge of `origin/main` into a feature branch.
 - Roll back a fast-forwarded source update when the dependency bootstrap or portable test suite fails, preserving the previously known-good checkout.
