@@ -121,7 +121,7 @@
 - [ ] Container support
 - [ ] Configuration templates
 - [ ] Backup/restore
-- [ ] Self-update mechanism
+- [T] Self-update mechanism — manual main-only source updater rehearsed in disposable Git repositories (BOS-UPD-001A); managed runtime/OTA, recovery and real-device validation remain open.
 
 ## Testing & Release
 - [ ] Unit tests

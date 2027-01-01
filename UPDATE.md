@@ -11,7 +11,7 @@ tools/update.sh
 tools/bootstrap.sh
 ```
 
-`tools/update.sh` fetches and fast-forwards from `origin/main` only and refuses to overwrite local changes. `tools/bootstrap.sh` installs the repository's declared Python dependencies and runs the portable test suite.
+`tools/update.sh` fetches the actual current `refs/heads/main` from the canonical origin and fast-forwards to that exact commit. It refuses dirty, ahead or diverged local main, and rechecks the branch and working tree after fetching. A custom tracking refspec cannot cause a stale `origin/main` to be reported as current. `tools/bootstrap.sh` installs the repository's declared Python dependencies and runs the portable test suite.
 
 Do not use `git reset --hard` as an update mechanism. Resolve or commit local changes first so an upgrade never silently discards local work.
 
