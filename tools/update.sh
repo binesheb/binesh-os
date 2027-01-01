@@ -30,8 +30,20 @@ case "$origin" in
 esac
 previous_head="$(git rev-parse HEAD)"
 
-git fetch --prune origin main
-git merge --ff-only origin/main
+# Pin the commit just fetched, even if the checkout has a custom tracking refspec.
+git fetch --prune origin refs/heads/main
+target_head="$(git rev-parse --verify 'FETCH_HEAD^{commit}')"
+if ! git merge-base --is-ancestor "$previous_head" "$target_head"; then
+  echo "Local main is ahead of or diverged from the fetched main; refusing update." >&2
+  exit 2
+fi
+
+require_clean_tree
+if [[ "$(git branch --show-current)" != "main" || "$(git rev-parse HEAD)" != "$previous_head" ]]; then
+  echo "Local branch changed during fetch; refusing update." >&2
+  exit 2
+fi
+git merge --ff-only "$target_head"
 
 if [[ "$(git rev-parse HEAD)" == "$previous_head" ]]; then
   echo "B.I.N.E.S.H. OS is already up to date at $(git rev-parse --short HEAD)."
